@@ -1,3 +1,7 @@
+
+name: My First CI Pipeline
+
+on:
   push:
     branches: [main]
 
@@ -23,16 +27,16 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run automated tests
-        run: python -m unittest -v
+        run: python -m unittest discover -v
 
       - name: Create build package
         run: |
-    mkdir -p dist
+          mkdir -p dist
           zip dist/my-python-app.zip app.py requirements.txt
-    
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: my-python-app
           path: dist/my-python-app.zip
+
