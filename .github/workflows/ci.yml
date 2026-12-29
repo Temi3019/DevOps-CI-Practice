@@ -1,6 +1,3 @@
-name: My First CI Pipeline
-
-on:
   push:
     branches: [main]
 
@@ -30,7 +27,9 @@ jobs:
 
       - name: Create build package
         run: |
+    mkdir -p dist
           zip dist/my-python-app.zip app.py requirements.txt
+    
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
